@@ -125,12 +125,12 @@ fn printOutput(writer: *std.Io.Writer, env: *const Env, sys: *const System) std.
         .{
             // user@hostname
             env.USER,
-            &sys.uts.nodename,
+            @as([*:0]const u8, &sys.uts.nodename),
             // Distribution
             sys.pretty_name,
             // Kernel
-            &sys.uts.sysname,
-            &sys.uts.release,
+            @as([*:0]const u8, &sys.uts.sysname),
+            @as([*:0]const u8, &sys.uts.release),
             // CPU
             sys.cpu.model_name,
             // Memory
